@@ -15,10 +15,11 @@ export const SITE = {
   lang: 'es',
   themeColor: '#1d2320',
   ogImage: {
-    path: '/og-image.png',
+    // Cambia ?v= al sustituir la imagen para que las redes no muestren la versión en caché.
+    path: '/og-image.png?v=2',
     width: 1200,
     height: 630,
-    alt: 'Texora: analizador de estilos de texto que muestra fuente, tamaño, peso y color, y los exporta a CSS',
+    alt: 'Captura de Texora: panel para pegar texto con formato y panel de informe con sus estilos',
   },
   keywords: [
     'analizador de estilos de texto',

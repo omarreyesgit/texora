@@ -1,5 +1,9 @@
 /* Variables de diseño y fondo de la página. */
 
+body {
+  margin: 0;
+}
+
 .lab {
   --paper: #eeede4;
   --paper-line: #c7c2b0;

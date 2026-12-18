@@ -33,14 +33,14 @@ pnpm build
 pnpm preview
 ```
 
-Para regenerar la imagen Open Graph y los iconos de `public/`:
+Para regenerar los iconos de `public/` (la imagen Open Graph `og-image.png` es una captura de la app a 1200×630):
 
 ```bash
 pnpm images
 ```
 
-Antes de publicar, pon tu dominio en la opción `site` de `astro.config.mjs` para que
-la URL canónica y las etiquetas Open Graph sean correctas.
+El dominio de producción está en la opción `site` de `astro.config.mjs`. Si cambia,
+actualízalo ahí para que la URL canónica y las etiquetas Open Graph sean correctas.
 
 ## Estructura
 
@@ -58,5 +58,5 @@ src/
     ├── export/css.ts         # genera las reglas CSS
     └── utils/clipboard.ts    # copiar al portapapeles
 public/                       # favicon, imagen OG y robots.txt
-tools/generate-images.mjs     # genera las imágenes de public/
+tools/generate-images.mjs     # genera los iconos de public/
 ```
