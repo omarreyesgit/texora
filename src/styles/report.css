@@ -1,0 +1,264 @@
+/* Informe de salida. Global porque su contenido se genera con JavaScript. */
+
+.report {
+  background: var(--console);
+  color: var(--console-text);
+  border-radius: 4px;
+  border: 1px solid var(--console-line);
+}
+
+.report-body {
+  padding: 1.1rem;
+  max-height: 30rem;
+  overflow-y: auto;
+}
+
+.report-empty {
+  font-size: 0.92rem;
+  color: var(--console-text-soft);
+  line-height: 1.6;
+  margin: 0.5rem 0;
+}
+
+/* ---------- Informe: cifras ---------- */
+.report-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--console-line);
+  border-radius: 3px;
+  margin-bottom: 1.4rem;
+  animation: fadeUp 0.25s ease both;
+}
+
+.stat {
+  padding: 0.7rem 0.85rem;
+}
+
+.stat + .stat {
+  border-left: 1px solid var(--console-line);
+}
+
+.stat-value {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--console-text);
+}
+
+.stat-label {
+  display: block;
+  margin-top: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--console-text-soft);
+}
+
+/* ---------- Informe: ficha técnica ---------- */
+.section-title {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0 0 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--marker);
+}
+
+.section-title small {
+  font-size: inherit;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--console-text-soft);
+}
+
+.spec {
+  margin: 0 0 1.6rem;
+  border-top: 1px solid var(--console-line);
+}
+
+.spec-row {
+  display: grid;
+  grid-template-columns: 7.5rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--console-line);
+  animation: fadeUp 0.25s ease both;
+}
+
+.spec-term {
+  margin: 0;
+  padding-top: 0.3rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--console-text-soft);
+}
+
+.spec-values {
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  line-height: 1.2;
+  color: var(--console-text);
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--console-line);
+  border-radius: 3px;
+  padding: 0.2rem 0.5rem;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.tag--font {
+  font-size: 0.9rem;
+}
+
+.tag-share {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--console-text-soft);
+}
+
+.tag-empty {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--console-text-soft);
+  padding-top: 0.25rem;
+}
+
+.swatch-chip {
+  width: 14px;
+  height: 14px;
+  border-radius: 2px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  flex-shrink: 0;
+}
+
+.swatch-chip--none {
+  background: repeating-linear-gradient(
+    45deg,
+    #5a625d 0,
+    #5a625d 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* ---------- Informe: fragmentos ---------- */
+.frag {
+  border: 1px solid var(--console-line);
+  border-radius: 3px;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  animation: fadeUp 0.3s ease both;
+}
+
+.frag-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.45rem 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  color: var(--console-text-soft);
+  background: rgba(255, 255, 255, 0.02);
+  border-bottom: 1px solid var(--console-line);
+}
+
+.frag-index {
+  color: var(--marker);
+  font-weight: 600;
+}
+
+/* El texto se muestra sobre papel para que sus colores reales se lean bien. */
+.frag-preview {
+  background: #fbfaf5;
+  color: var(--ink);
+  padding: 0.8rem 0.9rem;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  border-bottom: 1px solid var(--console-line);
+}
+
+.frag-props {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
+  margin: 0;
+}
+
+/* Líneas internas de la rejilla; las del borde exterior las recorta .frag */
+.prop {
+  box-shadow: 1px 0 0 var(--console-line), 0 1px 0 var(--console-line);
+  padding: 0.5rem 0.75rem;
+  min-width: 0;
+}
+
+.prop dt {
+  font-family: var(--font-mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--console-text-soft);
+  margin-bottom: 0.2rem;
+}
+
+.prop dd {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--console-text);
+  overflow-wrap: anywhere;
+}
+
+.report-body::-webkit-scrollbar {
+  width: 10px;
+}
+
+.report-body::-webkit-scrollbar-thumb {
+  background: var(--console-line);
+  border-radius: 10px;
+  border: 2px solid var(--console);
+}
+
+.report-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.frag-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .report-stats,
+  .spec-row,
+  .frag {
+    animation: none;
+  }
+}

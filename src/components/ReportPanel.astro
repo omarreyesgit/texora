@@ -1,0 +1,28 @@
+---
+// Panel de salida: el informe se rellena desde src/scripts/report/render.ts.
+// Sus estilos son globales (src/styles/report.css) porque el contenido se genera con JS.
+---
+
+<section class="panel report">
+  <div class="panel-label panel-label--dark">
+    <span>Informe</span>
+    <span class="panel-actions">
+      <button
+        id="copyAllBtn"
+        class="btn-copy"
+        type="button"
+        title="Copia todos los estilos distintos como reglas CSS"
+        hidden
+      >
+        Copiar CSS
+      </button>
+      <span class="panel-index">// salida</span>
+    </span>
+  </div>
+  <div id="reportBody" class="report-body">
+    <p class="report-empty">
+      Todavía no hay muestra. El informe aparecerá aquí en cuanto pegues o escribas
+      texto con formato.
+    </p>
+  </div>
+</section>

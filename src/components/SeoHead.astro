@@ -1,0 +1,75 @@
+---
+// Metadatos SEO: título, descripción, canonical, Open Graph, Twitter y JSON-LD.
+// Las URL absolutas (canonical, og:url, og:image) usan `site` de astro.config.mjs;
+// sin él se generan con el host actual, que en local es localhost.
+import { SITE } from '../config/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  socialDescription?: string;
+}
+
+const {
+  title = SITE.title,
+  description = SITE.description,
+  socialDescription = SITE.socialDescription,
+} = Astro.props;
+
+const base = Astro.site ?? Astro.url;
+const canonical = new URL(Astro.url.pathname, base).href;
+const ogImage = new URL(SITE.ogImage.path, base).href;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebApplication',
+  name: SITE.name,
+  url: canonical,
+  description,
+  inLanguage: SITE.lang,
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Any',
+  browserRequirements: 'Requiere JavaScript',
+  image: ogImage,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' },
+  featureList: [
+    'Detecta fuente, tamaño, peso, estilo, decoración, color y alineación',
+    'Informe por fragmento y porcentaje de uso de cada estilo',
+    'Exporta los estilos como reglas CSS',
+  ],
+};
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="keywords" content={SITE.keywords.join(', ')} />
+<meta name="application-name" content={SITE.name} />
+<meta name="robots" content="index, follow, max-image-preview:large" />
+<meta name="theme-color" content={SITE.themeColor} />
+<link rel="canonical" href={canonical} />
+
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={SITE.name} />
+<meta property="og:locale" content={SITE.locale} />
+<meta property="og:url" content={canonical} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={socialDescription} />
+<meta property="og:image" content={ogImage} />
+<meta property="og:image:type" content="image/png" />
+<meta property="og:image:width" content={String(SITE.ogImage.width)} />
+<meta property="og:image:height" content={String(SITE.ogImage.height)} />
+<meta property="og:image:alt" content={SITE.ogImage.alt} />
+
+<!-- Twitter / X -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={socialDescription} />
+<meta name="twitter:image" content={ogImage} />
+<meta name="twitter:image:alt" content={SITE.ogImage.alt} />
+
+<!-- Datos estructurados -->
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

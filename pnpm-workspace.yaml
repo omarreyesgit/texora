@@ -1,0 +1,5 @@
+# Paquetes a los que pnpm permite ejecutar sus scripts de instalación.
+# esbuild: lo usa Astro para compilar. sharp: lo usa `pnpm images` para generar las imágenes.
+allowBuilds:
+  esbuild: true
+  sharp: true

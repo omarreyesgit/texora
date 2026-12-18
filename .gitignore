@@ -1,0 +1,42 @@
+# Dependencias
+node_modules/
+
+# Build de producción
+dist/
+
+# Tipos y caché generados por Astro
+.astro/
+
+# Variables de entorno (pueden contener claves)
+.env
+.env.*
+!.env.example
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.log
+
+# Este proyecto usa pnpm: evita subir lockfiles de otros gestores
+package-lock.json
+yarn.lock
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editores (se comparten solo las extensiones recomendadas)
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Configuración local de Claude Code
+.claude/
+
+# Caché de herramientas
+.cache/
+.eslintcache
+*.tsbuildinfo

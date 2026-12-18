@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Cuando configures el dominio, añade la URL del sitemap, por ejemplo:
+# Sitemap: https://tu-dominio.com/sitemap-index.xml

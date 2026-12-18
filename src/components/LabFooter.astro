@@ -1,0 +1,28 @@
+---
+// Pie con la nota técnica sobre cómo se calcula el análisis.
+---
+
+<footer class="lab-footer">
+  <p>
+    El análisis se calcula con <code>getComputedStyle</code> sobre cada fragmento de
+    texto de la muestra, así que detecta el estilo real aplicado, venga de una etiqueta
+    HTML, una clase o un estilo en línea.
+  </p>
+</footer>
+
+<style>
+  .lab-footer {
+    max-width: 42rem;
+    margin: 3rem auto 0;
+    font-size: 0.82rem;
+    color: var(--ink-soft);
+    line-height: 1.55;
+  }
+
+  .lab-footer code {
+    font-family: var(--font-mono);
+    background: rgba(0, 0, 0, 0.06);
+    padding: 0.05rem 0.3rem;
+    border-radius: 2px;
+  }
+</style>

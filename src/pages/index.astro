@@ -1,0 +1,25 @@
+---
+// Página única: zona de "muestra" (entrada) + "informe" de estilos detectados (salida).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LabHeader from '../components/LabHeader.astro';
+import SpecimenPanel from '../components/SpecimenPanel.astro';
+import ReportPanel from '../components/ReportPanel.astro';
+import LabFooter from '../components/LabFooter.astro';
+---
+
+<BaseLayout>
+  <div class="lab">
+    <LabHeader />
+
+    <main class="bench">
+      <SpecimenPanel />
+      <ReportPanel />
+    </main>
+
+    <LabFooter />
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/main';
+</script>

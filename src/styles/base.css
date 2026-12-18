@@ -1,0 +1,36 @@
+/* Variables de diseño y fondo de la página. */
+
+.lab {
+  --paper: #eeede4;
+  --paper-line: #c7c2b0;
+  --ink: #17191a;
+  --ink-soft: #5a5c53;
+  --console: #1d2320;
+  --console-line: #333c37;
+  --console-text: #e9ece7;
+  --console-text-soft: #9aa39c;
+  --stamp: #b5472b;
+  --marker: #e4c84a;
+
+  --font-display: 'Fraunces', 'Iowan Old Style', serif;
+  --font-body: 'Inter', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Menlo, monospace;
+
+  display: block;
+  min-height: 100vh;
+  background: var(--paper);
+  background-image:
+    linear-gradient(var(--paper-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--paper-line) 1px, transparent 1px);
+  background-size: 100% 2.4rem, 2.4rem 100%;
+  background-position: 0 6.5rem, 0 0;
+  color: var(--ink);
+  font-family: var(--font-body);
+  padding: 3rem 1.5rem 4rem;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+

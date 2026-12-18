@@ -1,0 +1,86 @@
+/* Botones reutilizables. */
+
+.btn-ghost {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.03em;
+  background: transparent;
+  border: 1px solid var(--ink);
+  color: var(--ink);
+  border-radius: 3px;
+  padding: 0.4rem 0.7rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn-ghost:focus-visible {
+  outline: 2px solid var(--stamp);
+  outline-offset: 2px;
+}
+
+.btn-copy {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+  color: var(--console-text);
+  background: transparent;
+  border: 1px solid var(--console-line);
+  border-radius: 3px;
+  padding: 0.3rem 0.55rem;
+  margin: -0.3rem 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background 0.15s ease;
+}
+
+.btn-copy[hidden] {
+  display: none;
+}
+
+.btn-copy::before {
+  content: '';
+  width: 9px;
+  height: 10px;
+  border: 1px solid currentColor;
+  border-radius: 1px;
+  box-shadow: 2px -2px 0 -1px var(--console), 2px -2px 0 0 currentColor;
+  flex-shrink: 0;
+}
+
+.btn-copy:hover {
+  color: var(--marker);
+  border-color: var(--marker);
+}
+
+.btn-copy:focus-visible {
+  outline: 2px solid var(--marker);
+  outline-offset: 2px;
+}
+
+.btn-copy.is-copied {
+  color: #8fd19e;
+  border-color: #8fd19e;
+}
+
+.btn-copy.is-copied::before {
+  content: '✓';
+  width: auto;
+  height: auto;
+  border: 0;
+  box-shadow: none;
+}
+
+.btn-copy--small {
+  font-size: 0.6rem;
+  padding: 0.25rem 0.45rem;
+}
+
